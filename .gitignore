@@ -1,0 +1,35 @@
+# Build output
+bin/
+aznet.exe
+aznet
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Go workspace
+go.work
+go.work.sum
+
+# Dependency vendor directory (not used, but just in case)
+vendor/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets — credentials never committed 
+.env
+*.env
+*.pem
+*.key
+*.crt
