@@ -7,6 +7,8 @@ Built in Go for platform engineers and cloud engineers who need deterministic an
 > **"Can resource A reach resource B — and why?"**
 
 ---
+<img width="1712" height="918" alt="image" src="https://github.com/user-attachments/assets/24f7cfcf-c963-4420-b378-a40f7a0b487d" />
+
 
 ## Why this tool?
 
