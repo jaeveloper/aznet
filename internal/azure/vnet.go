@@ -3,6 +3,7 @@ package azure
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork"
 	"github.com/jaeveloper/aznet/engine"
@@ -56,7 +57,8 @@ func (c *Client) GetVNets(subscriptionID string) ([]engine.VNet, error) {
 
 		for _, v := range page.Value {
 			vnet := engine.VNet{
-				Name: safe(v.Name),
+				Name:          safe(v.Name),
+				ResourceGroup: extractResourceGroup(v.ID),
 			}
 
 			if v.Properties != nil && v.Properties.AddressSpace != nil {
@@ -72,4 +74,18 @@ func (c *Client) GetVNets(subscriptionID string) ([]engine.VNet, error) {
 	}
 
 	return vnets, nil
+}
+
+func extractResourceGroup(id *string) string {
+	if id == nil {
+		return "unknown"
+	}
+	// /subscriptions/{sub}/resourceGroups/{rg}/providers/...
+	parts := strings.Split(*id, "/")
+	for i, p := range parts {
+		if strings.EqualFold(p, "resourceGroups") && i+1 < len(parts) {
+			return parts[i+1]
+		}
+	}
+	return "unknown"
 }

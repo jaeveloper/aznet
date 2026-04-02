@@ -1,8 +1,9 @@
 package engine
 
 type VNet struct {
-	Name    string
-	Address []string
+	Name          string
+	Address       []string
+	ResourceGroup string
 }
 
 type Peering struct {

@@ -198,6 +198,7 @@ aznet list topology --subscription <id>
 ```
 
 ```
+[RESOURCE GROUP] rg-westus2
 [VNET] vnet-westus2
   Address Space: 10.0.0.0/16
 

@@ -11,7 +11,10 @@ func PrintTopology(vnets []VNet, subnets []Subnet, nics []NIC, p ...*output.Prin
 	}
 
 	for _, vnet := range vnets {
-		pr.Printf("\n[VNET] %s\n", vnet.Name)
+		if vnet.ResourceGroup != "" {
+			pr.Printf("\n[RESOURCE GROUP] %s\n", vnet.ResourceGroup)
+		}
+		pr.Printf("[VNET] %s\n", vnet.Name)
 
 		if len(vnet.Address) > 0 {
 			pr.Indent(1, "Address Space: %s", joinAddresses(vnet.Address))
